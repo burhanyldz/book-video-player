@@ -5,22 +5,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
-    <link rel="stylesheet" href="plyr/book-video-player.css" />
+    <link rel="stylesheet" href="kitap-plyr/book-video-player.css" />
     <title>Video Player</title>
 </head>
 
 <body>
 
     <div class="desktop-frame">
-        <div id="video-container" onclick="togglePlay(event);"> <!-- video üzerine tıklandığında play/pause yapsın diye -->
-            <video crossorigin id="player" data-poster="plyr/View_From_A_Blue_Moon_Trailer-HD.jpg"> <!-- İŞLEM YAPILACAK -->
-                <source src="plyr/View_From_A_Blue_Moon_Trailer-1080p.mp4" type="video/mp4"> <!-- İŞLEM YAPILACAK -->    
+        <div id="video-container" onclick="togglePlay(event);">
+            <video crossorigin id="player" data-poster="kitap-plyr/View_From_A_Blue_Moon_Trailer-HD.jpg">
+                <source src="kitap-plyr/View_From_A_Blue_Moon_Trailer-1080p.mp4" type="video/mp4">
             </video>
         </div>
     </div>
 
 </body>
 <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
-<script src="plyr/book-video-player.js"></script>
+<script src="kitap-plyr/book-video-player.js"></script>
+<script>
+    // Initialize the player when DOM is loaded
+    document.addEventListener("DOMContentLoaded", function () {
+        // Create player instance with configuration
+        const player = new BookVideoPlayer({
+            features: {
+                showSubject: true,
+                showSubTopic: true,
+                enableApplications: true,
+                showTopicListButton: true,
+                enableCaptionSettings: true
+            },
+            content: {
+                subject: "Test Subject",
+                subTopic: "Test Sub Topic",
+                applications: [
+                    {
+                        actionFx: function (marker) {
+                            alert(marker.label);
+                        },
+                        pauseOnTime: true,
+                        marker: {
+                            time: 30,
+                            label: "Test Application 1",
+                        },
+                    },
+                ]
+            },
+            callbacks: {
+                onTopicListClick: function () {
+                    alert("Topic list clicked");
+                },
+                onPlayerReady: function (player) {
+                    console.log("Player ready:", player);
+                }
+            }
+        });
+
+        // Initialize the player
+        player.init();
+    });
+
+    // Global click handler for video
+    function togglePlay(event) {
+        // This will be handled by the player's internal logic
+        console.log("Video clicked");
+    }
+</script>
 
 </html>
